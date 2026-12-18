@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NBA SAR Tier-I score simulator</title>
+<meta name="claude:search" content="An interactive calculator that estimates a UG engineering programme's NBA SAR Tier-I score out of 1000 across nine criteria. Users load a sample programme or upload an Excel file of their own data, edit enrolment, success rate, placement, faculty and other figures, and watch criterion scores, Y/C/W/D grades and the indicative accreditation outcome update live. Purple and gold dashboard with score bars and a marks-lost list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f5fb,#120b1a);--card:light-dark(#fff,#1d1428);--ink:light-dark(#1b1424,#efeaf6);--mut:light-dark(#5e566b,#b3a9c2);--line:light-dark(#e4def0,#342a42);--pur:#3A1D64;--pur2:light-dark(#3A1D64,#b79cf0);--gold:#FFC000;--red:#C01F2F;--Y:#1E7B4A;--C:#2f6fb5;--W:#d08a00;--D:#C01F2F;--soft:light-dark(#efe9f8,#2a1f38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--pur);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:20px}
+header h1{font-size:clamp(26px,4vw,40px);font-weight:800}
+header p{margin:6px 0 0;color:#ddd2f2;max-width:60ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.b1{background:var(--gold);color:#1b1424}.b2{background:#fff2;color:#fff;border:1px solid #fff5}
+.b3{background:var(--soft);color:var(--pur2)}
+#fileIn{display:none}
+.msg{font-size:14px;color:#ffe38a;min-height:1.2em;flex-basis:100%}
+</style>
+<header><div class="wrap">
+ <div><h1>NBA SAR Tier-I score simulator</h1>
+ <p>UG Engineering · GAPC v4.0 · 9 criteria, 1000 marks. Change any number and see the score, Y/C/W/D grades and the indicative outcome update.</p></div>
+ <div class="bar">
+  <button class="b1" id="bEx">Load sample programme</button>
+  <label class="b2" style="display:inline-flex;align-items:center;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer">Upload Excel<input type="file" id="fileIn" accept=".xlsx,.xls,.csv,.json"></label>
+  <a class="b2" href="NBA_SAR_TierI_Sample_Input.xlsx" download style="display:inline-flex;align-items:center;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700;text-decoration:none">Sample Excel file</a>
+  <button class="b2" id="bDl">Download as Excel</button>
+  <button class="b2" id="bClr">Clear all</button>
+ </div>
+ <div class="msg" id="msg" role="status"></div>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;padding:22px 0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.big{font-size:clamp(56px,9vw,92px);font-weight:800;line-height:1;color:var(--pur2)}
+.big small{font-size:.32em;color:var(--mut);font-weight:700}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0}
+.meta input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px}
+.meta label{font-size:13px;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border-radius:999px;padding:4px 12px;font-weight:800;color:#fff;font-size:15px}
+.out{margin-top:14px;border-radius:12px;padding:12px 14px;font-weight:700}
+.out small{display:block;font-weight:400;color:var(--mut);margin-top:4px;font-size:13px}
+.pq{margin:12px 0 0;padding:0;list-style:none;font-size:14px}
+.pq li{padding:3px 0}
+.crow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.crow:hover .cn{text-decoration:underline}
+.cn{font-size:14px;font-weight:600}
+.track{position:relative;height:22px;background:var(--soft);border-radius:6px;overflow:hidden}
+.fill{height:100%;border-radius:6px}
+.mk{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.35}
+.cv{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.cv span{display:inline-block;margin-left:6px;border-radius:6px;color:#fff;padding:0 7px;font-size:13px}
+.leg{font-size:13px;color:var(--mut);margin-top:8px}
+@media(max-width:600px){.crow{grid-template-columns:minmax(0,1fr) 6em}.crow .track{grid-column:1/-1;grid-row:2}}
+</style>
+<main class="wrap">
+<section class="hero">
+ <div class="card">
+  <div style="font-weight:700;color:var(--mut)">Estimated SAR score</div>
+  <div class="big" id="tot">0<small> / 1000</small></div>
+  <div class="chips" id="chips"></div>
+  <div class="out" id="out"></div>
+  <ul class="pq" id="pq"></ul>
+  <div class="meta">
+   <div><label for="mProg">Programme</label><input id="mProg" placeholder="e.g. B.Tech Aerospace Engg"></div>
+   <div><label for="mInst">Institution</label><input id="mInst" placeholder="Institution name"></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2 style="font-size:22px">Score by criterion</h2>
+  <div id="crit"></div>
+  <div class="leg">Lines mark 60 % (C) and 75 % (Y). Grades: Y ≥ 75 %, C 60–75 %, W 40–60 %, D &lt; 40 %. Click a criterion to edit it.</div>
+ </div>
+</section>
+
+<style>
+.lost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding-bottom:22px}
+@media(max-width:860px){.lost{grid-template-columns:minmax(0,1fr)}}
+.lr{display:grid;grid-template-columns:3.6em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:14px;padding:5px 0}
+.lr .track{height:12px}
+.lr b{font-variant-numeric:tabular-nums;text-align:right}
+.ids{font-weight:800;color:var(--pur2)}
+</style>
+<section class="lost">
+ <div class="card"><h2 style="font-size:20px">Where marks are lost</h2><p style="margin:4px 0 8px;color:var(--mut);font-size:14px">Sub-criteria with the largest gap to maximum – the first places to act.</p><div id="lostL"></div></div>
+ <div class="card"><h2 style="font-size:20px">Key computed indicators</h2><p style="margin:4px 0 8px;color:var(--mut);font-size:14px">Three-year averages from the data you entered.</p><div class="scroll"><table id="kpi" style="width:100%;border-collapse:collapse;font-size:14px"></table></div></div>
+</section>
+
+<style>
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;position:sticky;top:0;background:var(--bg);z-index:2;padding-top:8px}
+.tab{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:14px;padding:8px 12px}
+.tab[aria-selected=true]{background:var(--pur);color:#fff;border-color:var(--pur)}
+.tab i{font-style:normal;opacity:.75;margin-left:4px;font-weight:600}
+.sub{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;margin:10px 0}
+.sh{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.sh h3{font-size:17px}.sh h3 em{font-style:normal;color:var(--pur2);margin-right:6px}
+.sc{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc small{color:var(--mut);font-weight:600}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 8px}
+.qrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.qrow input[type=range]{flex:1 1 200px;accent-color:var(--pur2);height:32px}
+.num{width:6.5em;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px;text-align:right}
+.dt{border-collapse:collapse;font-size:14px;margin-top:4px}
+.dt th,.dt td{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line)}
+.dt th{font-size:13px;color:var(--mut);font-weight:700}
+.dt td input{width:6.5em}
+.res{margin-top:8px;font-size:14px;background:var(--soft);border-radius:8px;padding:8px 10px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.dt .num{width:4.8em}}
+.sampleNote{font-size:13px;color:var(--mut);margin:10px 0 0}
+</style>
+<section id="editor" style="padding-bottom:30px">
+ <h2 style="font-size:26px;margin:8px 0">Enter or change data</h2>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div id="panel"></div>
+ <p class="sampleNote" id="sNote"></p>
+</section>
+
+<style>
+footer{background:var(--pur);color:#ddd2f2;font-size:13px}
+footer .wrap{padding:18px}
+footer a{color:var(--gold)}
+details summary{cursor:pointer;font-weight:700;color:#fff}
+</style>
+</main>
+<footer><div class="wrap">
+ <details><summary>How the score is computed and what to keep in mind</summary>
+ <p>Structure and formulas follow NBA's SAR format for UG Engineering, Tier-I (GAPC v4.0, August 2024). Formula-based items (4.1–4.6, 5.1–5.5, 6.1.2.2, 6.1.5, 6.2.4–6.2.6, 9.1) are calculated from your data; all other items are your self-assessed marks, which evaluators award against evidence. Grades: Y ≥ 75 %, C 60–&lt;75 %, W 40–&lt;60 %, D &lt; 40 % of a criterion's marks. The indicative outcome uses the Tier-I grade rule (6 years: at least 7 Y, no W, no D; 3 years: at least 4 Y and no D). NBA also applies eligibility conditions and makes the final decision, so treat the result as a practice estimate, not a prediction.</p>
+ <p>Source: <a href="https://nbaind.org/files/2-SAR-UG-EG-T1_1%20August%202024_Format_20240801124948.pdf">NBA SAR format, UG Engineering Tier-I</a>.</p>
+ </details>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+/* ===== ENGINE START ===== */
+const Y3a=['CAY','CAYm1','CAYm2'], Y3g=['LYG','LYGm1','LYGm2'], Y3p=['CAYm1','CAYm2','CAYm3'];
+const Q=(id,t,max,h)=>({id,t,max,type:'q',h:h||''});
+const C=(id,t,max,rows,yrs,fn,h)=>({id,t,max,type:'c',rows,yrs,fn,h:h||''});
+const n=v=>{const x=parseFloat(v);return isFinite(x)?x:0};
+const avg=a=>{const b=a.filter(x=>x!==null&&isFinite(x));return b.length?b.reduce((s,x)=>s+x,0)/b.length:0};
+const f1=x=>(Math.round(x*100)/100).toFixed(2);
+const slab=(v,t)=>{for(const [lim,m] of t) if(v>=lim) return m;return 0};
+const amtSlab=a=>a>20?15:a>16?12:a>12?9:a>8?6:a>4?3:a>1?1:0;
+function rfOf(V,i){const S=n((V['5.1.S']||[])[i]);return S/20}
+function apiFn(k){return V=>{const X=V[k+'.X']||[],Yv=V[k+'.Y']||[],Z=V[k+'.Z']||[];
+ const api=[0,1,2].map(i=>n(Z[i])?n(X[i])*n(Yv[i])/n(Z[i]):null);const a=avg(api);
+ return {m:Math.min(10,a),d:'API = X·(Y/Z): '+api.map(x=>x===null?'–':f1(x)).join(', ')+' → average '+f1(a),k:{[{'4.3':'API – first year','4.4':'API – second year','4.5':'API – third year'}[k]]:f1(a)}}}}
+const SCHEMA=[
+{id:1,t:'Outcome-Based Curriculum',max:120,subs:[
+ Q('1.1.1','Vision and Mission',5),Q('1.1.2','Program Educational Objectives',5),Q('1.1.3','Process for defining Vision, Mission and PEOs',10),Q('1.1.4','Dissemination of Vision, Mission and PEOs',5),Q('1.1.5','Mapping of PEOs with Mission',10),
+ Q('1.2.1','Curriculum development / revision process',10),Q('1.2.2','Curriculum structure',10),Q('1.2.3','Curriculum components',5),Q('1.2.4','Education reform strategies',5),
+ Q('1.3.1','POs (PO1–PO11) and PSOs',5),Q('1.3.2','Course–PO/PSO mapping',15),Q('1.4.1','Semester-wise Course Outcomes',15),Q('1.4.2','CO articulation matrix',15),Q('1.5','Program articulation matrix',5)]},
+{id:2,t:'Outcome-Based Teaching–Learning',max:120,subs:[
+ Q('2.1','Quality of teaching–learning process',20),Q('2.2','Quality of capstone projects',25),Q('2.3','Internship / industrial training',10),Q('2.4','Seminars and mini / micro projects',10),Q('2.5','Case studies and real-life examples',10),Q('2.6','SWAYAM / NPTEL / MOOC and self-learning',10),Q('2.7','Complex engineering problems with sustainability goals',20),Q('2.8','Industry–institute partnership',15)]},
+{id:3,t:'Outcome-Based Assessment',max:120,subs:[
+ Q('3.1','Continuous assessment',10),Q('3.2','Quality of semester-end question papers',10),Q('3.3','Laboratory and workshop assessment',10),Q('3.4','Internship assessment',10),Q('3.5','Project assessment',20),Q('3.6','Evidence of addressing SDGs',10),Q('3.7.1','CO assessment tools and processes',5),Q('3.7.2','CO attainment against set targets',20),Q('3.8','PO / PSO attainment (direct + indirect)',25)]},
+{id:4,t:"Students' Performance",max:120,subs:[
+ C('4.1','Enrolment ratio (first year)',20,[['N','N – sanctioned intake'],['N1','N1 – students admitted (net of migration)'],['N4','N4 – supernumerary admissions']],Y3a,V=>{
+   const N=V['4.1.N']||[],A=V['4.1.N1']||[],B=V['4.1.N4']||[];const er=[0,1,2].map(i=>n(N[i])?(n(A[i])+n(B[i]))/n(N[i])*100:null);const a=avg(er);
+   const m=slab(a,[[90,20],[80,17],[70,14],[60,11],[50,8],[40,5]]);return {m,d:'ER = (N1+N4)/N: '+er.map(x=>x===null?'–':f1(x)+'%').join(', ')+' → average '+f1(a)+'% → '+m+' marks (slabs ≥90 %:20, ≥80:17, ≥70:14, ≥60:11, ≥50:8, ≥40:5)',k:{'Enrolment ratio':f1(a)+'%'}}},'Average of three years; marks by slab.'),
+ C('4.2','Success rate in stipulated period',15,[['A','A – admitted in batch (1st yr + lateral − exits)'],['B','B – graduated in stipulated period']],Y3g,V=>{
+   const A=V['4.2.A']||[],B=V['4.2.B']||[];const sr=[0,1,2].map(i=>n(A[i])?n(B[i])/n(A[i])*100:null);const a=avg(sr);
+   return {m:Math.min(15,1.5*a/10),d:'SR = B/A: '+sr.map(x=>x===null?'–':f1(x)+'%').join(', ')+' → average '+f1(a)+'% → 1.5 × SR/10',k:{'Success rate':f1(a)+'%'}}},'Three graduating batches.'),
+ C('4.3','Academic performance – first year',10,[['X','X – mean CGPA of successful students (10-pt)'],['Y','Y – successful students'],['Z','Z – students appeared']],Y3p,apiFn('4.3')),
+ C('4.4','Academic performance – second year',10,[['X','X – mean CGPA of successful students'],['Y','Y – successful students'],['Z','Z – students appeared']],Y3p,apiFn('4.4')),
+ C('4.5','Academic performance – third year',10,[['X','X – mean CGPA of successful students'],['Y','Y – successful students'],['Z','Z – students appeared']],Y3p,apiFn('4.5')),
+ C('4.6','Placement, higher studies and entrepreneurship',30,[['FS','Final-year students'],['P1','Placed'],['P2','Admitted to higher studies'],['P3','Entrepreneurs']],Y3g,V=>{
+   const g=k=>V['4.6.'+k]||[];const p=[0,1,2].map(i=>n(g('FS')[i])?(n(g('P1')[i])+n(g('P2')[i])+n(g('P3')[i]))/n(g('FS')[i])*100:null);const a=avg(p);
+   return {m:Math.min(30,0.3*a),d:'P = (placed + HS + entrepreneurs)/FS: '+p.map(x=>x===null?'–':f1(x)+'%').join(', ')+' → average '+f1(a)+'% → 0.3 × P',k:{'Placement index':f1(a)+'%'}}}),
+ Q('4.7.1','Professional societies, chapters, clubs and events',5),Q('4.7.2','Student participation in external events',10),Q('4.7.3','Department publications (magazine / newsletter)',5),Q('4.7.4','Student publications',5)]},
+{id:5,t:'Faculty Information',max:100,subs:[
+ C('5.1','Student–faculty ratio',30,[['S','S – students in the department (all UG years, incl. allied)'],['F','F – full-time faculty (regular + contractual)'],['FF','FF – faculty with 100 % first-year load']],Y3a,V=>{
+   const S=V['5.1.S']||[],F=V['5.1.F']||[],FF=V['5.1.FF']||[];const r=[0,1,2].map(i=>(n(F[i])-n(FF[i]))>0?n(S[i])/(n(F[i])-n(FF[i])):null);const a=avg(r);
+   const m=a<=0?0:a<15?30:a<17?26:a<19?22:a<21?18:a<23?14:a<=25?10:0;return {m,d:'SFR = S/(F−FF): '+r.map(x=>x===null?'–':f1(x)).join(', ')+' → average '+f1(a)+' : 1 → '+m+' marks',k:{'Student–faculty ratio':f1(a)+' : 1'}}},'S is also used to find required faculty RF = S/20 in 5.2, 5.3 and 5.5.'),
+ C('5.2','Faculty qualification (FQI)',25,[['X','X – faculty with Ph.D.'],['Y','Y – faculty with M.E./M.Tech.']],Y3a,V=>{
+   const X=V['5.2.X']||[],Yv=V['5.2.Y']||[];const q=[0,1,2].map(i=>{const RF=rfOf(V,i);return RF?2.5*(10*n(X[i])+4*n(Yv[i]))/RF:null});const a=avg(q);
+   return {m:Math.min(25,a),d:'FQI = 2.5 × (10X + 4Y)/RF, RF = S/20: '+q.map(x=>x===null?'–':f1(x)).join(', ')+' → average '+f1(a),k:{'FQI':f1(a)}}},'Needs S in 5.1.'),
+ C('5.3','Faculty cadre proportion (1 : 2 : 6)',25,[['AF1','Professors available'],['AF2','Associate Professors available'],['AF3','Assistant Professors available']],Y3a,V=>{
+   const g=k=>avg((V['5.3.'+k]||[]).map(n));const RF=avg([0,1,2].map(i=>rfOf(V,i)));const a1=g('AF1'),a2=g('AF2'),a3=g('AF3');
+   if(!RF) return {m:0,d:'Enter S in 5.1 first.',k:{}};const r1=RF/9,r2=2*RF/9,r3=6*RF/9;let m=(a1/r1+0.6*a2/r2+0.4*a3/r3)*12.5;if(!a1&&!a2)m=0;
+   return {m:Math.min(25,m),d:'Average AF1:AF2:AF3 = '+[a1,a2,a3].map(f1).join(' : ')+'; required '+[r1,r2,r3].map(f1).join(' : ')+' → (AF1/RF1 + 0.6·AF2/RF2 + 0.4·AF3/RF3) × 12.5',k:{'Cadre ratio (P:AP:AsP)':[a1,a2,a3].map(x=>x.toFixed(1)).join(' : ')}}}),
+ C('5.4','Visiting / adjunct faculty from industry',10,[['H','Hours of interaction in the year'],['P','Provision exists (1 = yes, enter in first column)']],Y3a,V=>{
+   const H=V['5.4.H']||[];const p=n((V['5.4.P']||[])[0])?1:0;const y=[0,1,2].map(i=>n(H[i])>=50?3:0);return {m:Math.min(10,p+y.reduce((s,x)=>s+x,0)),d:'Provision '+p+' + 3 marks per year with ≥ 50 h: '+y.join(' + ')}}),
+ C('5.5','Faculty retention',10,[['A','A – < 1 year at institute'],['B','B – 1 to 2 years'],['C','C – 2 to 3 years'],['D','D – 3 to 4 years'],['E','E – > 4 years']],Y3a,V=>{
+   const g=k=>V['5.5.'+k]||[];const fr=[0,1,2].map(i=>{const RF=rfOf(V,i);return RF?Math.min(10,(n(g('B')[i])+2*n(g('C')[i])+3*n(g('D')[i])+4*n(g('E')[i]))/RF*2.5):null});const a=avg(fr);
+   return {m:Math.min(10,a),d:'FR = (0A+1B+2C+3D+4E)/RF × 2.5 (cap 10 per year): '+fr.map(x=>x===null?'–':f1(x)).join(', ')+' → average '+f1(a)}})]},
+{id:6,t:'Faculty Contributions',max:120,subs:[
+ Q('6.1.1','Professional society memberships',5),Q('6.1.2.1','Faculty as resource persons in FDP / STTP',5),
+ C('6.1.2.2','Faculty participation in FDP / STTP',5,[['S','2–5 day programmes attended (3 pts each)'],['L','Programmes longer than 5 days (5 pts each)']],Y3p,V=>{
+   const S=V['6.1.2.2.S']||[],L=V['6.1.2.2.L']||[];const p=[0,1,2].map(i=>{const RF=rfOf(V,i);return RF?Math.min(5,(3*n(S[i])+5*n(L[i]))/(0.5*RF)):null});const a=avg(p);
+   return {m:Math.min(5,a),d:'Points / (0.5 × RF), cap 5 per year: '+p.map(x=>x===null?'–':f1(x)).join(', ')+' → average '+f1(a)}},'Uses RF from 5.1 (current-year S).'),
+ Q('6.1.3','MOOC / e-content development',5),Q('6.1.4','MOOC certification of faculty',10),
+ C('6.1.5','FDPs / STTPs organised by the department',10,[['N','Programmes organised']],Y3p,V=>{const N=V['6.1.5.N']||[];const y=[0,1,2].map(i=>Math.min(4,2*n(N[i])));return {m:Math.min(10,y.reduce((s,x)=>s+x,0)),d:'2 points each, max 4 per year: '+y.join(' + ')+' (cap 10)'}}),
+ Q('6.1.6','Support for student innovative projects',10),Q('6.1.7','Faculty industry internship / collaboration',10),
+ Q('6.2.1','Academic research (papers, books)',10),Q('6.2.2','Ph.D. guidance – enrolled and awarded',5),Q('6.2.3','Patents, working models, prototypes',10),
+ C('6.2.4','Sponsored research (₹ lakh)',15,[['A','Amount received (₹ lakh)']],Y3p,V=>{const t=(V['6.2.4.A']||[]).reduce((s,x)=>s+n(x),0);return {m:amtSlab(t),d:'Total ₹'+f1(t)+' lakh → slab (>20:15, >16:12, >12:9, >8:6, >4:3, >1:1)',k:{'Sponsored research':'₹'+f1(t)+' lakh'}}}),
+ C('6.2.5','Consultancy (₹ lakh)',15,[['A','Amount received (₹ lakh)']],Y3p,V=>{const t=(V['6.2.5.A']||[]).reduce((s,x)=>s+n(x),0);return {m:amtSlab(t),d:'Total ₹'+f1(t)+' lakh → same slabs as 6.2.4',k:{'Consultancy':'₹'+f1(t)+' lakh'}}}),
+ C('6.2.6','Seed money (₹ lakh) and its utilisation',5,[['A','Seed money received (₹ lakh)'],['U','Utilisation marks 0–2 (enter in first column)']],Y3p,V=>{const t=(V['6.2.6.A']||[]).reduce((s,x)=>s+n(x),0);const r=t>6?3:t>4?2:t>2?1:0;const u=Math.max(0,Math.min(2,n((V['6.2.6.U']||[])[0])));return {m:r+u,d:'Received ₹'+f1(t)+' lakh → '+r+' (>6:3, >4:2, >2:1) + utilisation '+u}})]},
+{id:7,t:'Facilities and Technical Support',max:100,subs:[
+ Q('7.1','Laboratories and technical manpower',40),Q('7.2','Additional facilities beyond curriculum',20),Q('7.3','Maintenance and overall ambience of labs',10),Q('7.4','Safety measures in laboratories',10),Q('7.5','Project / research labs and Centres of Excellence',20)]},
+{id:8,t:'Continuous Improvement',max:80,subs:[
+ Q('8.1.1','Actions taken on CO attainment',20),Q('8.1.2','Actions taken on PO / PSO attainment',20),Q('8.2','Academic audit and actions',15),Q('8.3','Improvement in faculty qualification and publications',15),Q('8.4','Improvement in academic performance',10)]},
+{id:9,t:'Student Support and Governance',max:120,subs:[
+ C('9.1','First-year student–faculty ratio',5,[['NS1','NS1 – regular faculty for first year'],['NS2','NS2 – contractual faculty for first year'],['S4','S4 – first-year students']],Y3a,V=>{
+   const g=k=>V['9.1.'+k]||[];const p=[0,1,2].map(i=>{const RF4=n(g('S4')[i])/20;return RF4?((0.8*n(g('NS1')[i]))+(0.2*n(g('NS2')[i])))/RF4*100:null});const a=avg(p);
+   const m=a>90?5:a>80?4:a>70?3:a>60?2:a>50?1:0;return {m,d:'[(0.8·NS1)+(0.2·NS2)]/(S4/20): '+p.map(x=>x===null?'–':f1(x)+'%').join(', ')+' → average '+f1(a)+'% → '+m+' marks'}}),
+ Q('9.2','Mentoring system',5),Q('9.3.1','Feedback on teaching–learning and actions',5),Q('9.3.2','Feedback on facilities and actions',5),Q('9.4','Training and placement support',10),Q('9.5','Start-up and entrepreneurship support',5),
+ Q('9.6.1','Strategic plan and implementation',10),Q('9.6.2','Governing bodies, policies and procedures',10),Q('9.6.3','Transparency and availability of information',5),
+ Q('9.7','Institute-level budget and expenditure',12),Q('9.8','Program-level budget and expenditure',8),Q('9.9','Library and learning resources',5),Q('9.10','E-governance',5),Q('9.11','Initiatives towards SDGs',10),Q('9.12','Innovative educational initiatives',5),Q('9.13','Faculty performance appraisal system',10),Q('9.14','Outreach activities',5)]}];
+function grade(p){return p>=75?'Y':p>=60?'C':p>=40?'W':'D'}
+function compute(st){
+ const V=st.v||{},Qm=st.q||{};const crit=[];const subs=[];const kpi={};
+ for(const c of SCHEMA){let s=0;for(const b of c.subs){let m,d='';if(b.type==='q'){m=Math.max(0,Math.min(b.max,n(Qm[b.id])))}else{const r=b.fn(V);m=Math.max(0,Math.min(b.max,r.m||0));d=r.d;Object.assign(kpi,r.k||{})}
+   m=Math.round(m*100)/100;s+=m;subs.push({id:b.id,t:b.t,max:b.max,m,d,c:c.id})}
+  s=Math.round(s*100)/100;const p=s/c.max*100;crit.push({id:c.id,t:c.t,max:c.max,s,p,g:grade(p)})}
+ const tot=Math.round(crit.reduce((a,c)=>a+c.s,0)*10)/10;const cnt={Y:0,C:0,W:0,D:0};crit.forEach(c=>cnt[c.g]++);
+ const out=cnt.Y>=7&&!cnt.W&&!cnt.D?6:cnt.Y>=4&&!cnt.D?3:0;
+ return {crit,subs,tot,cnt,out,kpi}}
+/* ===== ENGINE END ===== */
+if(typeof module!=='undefined'){module.exports={SCHEMA,compute};}
+else{
+const SAMPLE={"meta": {"mProg": "B.Tech Aerospace Engineering (sample)", "mInst": "Sample Institute of Technology"}, "q": {"1.1.1": 5, "1.1.2": 4, "1.1.3": 8, "1.1.4": 4, "1.1.5": 8, "1.2.1": 8, "1.2.2": 8, "1.2.3": 4, "1.2.4": 3, "1.3.1": 5, "1.3.2": 12, "1.4.1": 12, "1.4.2": 11, "1.5": 4, "2.1": 15, "2.2": 18, "2.3": 7, "2.4": 7, "2.5": 6, "2.6": 7, "2.7": 12, "2.8": 10, "3.1": 8, "3.2": 7, "3.3": 8, "3.4": 7, "3.5": 15, "3.6": 6, "3.7.1": 4, "3.7.2": 14, "3.8": 17, "4.7.1": 4, "4.7.2": 7, "4.7.3": 3, "4.7.4": 3, "6.1.1": 4, "6.1.2.1": 3, "6.1.3": 2, "6.1.4": 6, "6.1.6": 6, "6.1.7": 5, "6.2.1": 6, "6.2.2": 3, "6.2.3": 5, "7.1": 32, "7.2": 14, "7.3": 8, "7.4": 8, "7.5": 13, "8.1.1": 14, "8.1.2": 13, "8.2": 10, "8.3": 9, "8.4": 7, "9.2": 4, "9.3.1": 4, "9.3.2": 4, "9.4": 8, "9.5": 3, "9.6.1": 7, "9.6.2": 8, "9.6.3": 4, "9.7": 9, "9.8": 6, "9.9": 4, "9.10": 4, "9.11": 6, "9.12": 3, "9.13": 8, "9.14": 4}, "v": {"4.1.N": [60, 60, 60], "4.1.N1": [56, 54, 50], "4.1.N4": [2, 1, 1], "4.2.A": [62, 61, 60], "4.2.B": [50, 47, 44], "4.3.X": [7.2, 7.0, 6.9], "4.3.Y": [50, 48, 47], "4.3.Z": [58, 57, 56], "4.4.X": [7.4, 7.3, 7.1], "4.4.Y": [52, 50, 49], "4.4.Z": [57, 55, 55], "4.5.X": [7.6, 7.5, 7.4], "4.5.Y": [54, 52, 50], "4.5.Z": [56, 55, 54], "4.6.FS": [58, 57, 55], "4.6.P1": [30, 28, 25], "4.6.P2": [8, 7, 6], "4.6.P3": [1, 1, 0], "5.1.S": [240, 236, 230], "5.1.F": [16, 15, 15], "5.1.FF": [1, 1, 1], "5.2.X": [9, 8, 7], "5.2.Y": [7, 7, 8], "5.3.AF1": [1, 1, 1], "5.3.AF2": [3, 3, 2], "5.3.AF3": [12, 11, 12], "5.4.H": [60, 40, 55], "5.4.P": [1, "", ""], "5.5.A": [1, 2, 1], "5.5.B": [2, 2, 3], "5.5.C": [2, 3, 2], "5.5.D": [3, 2, 2], "5.5.E": [8, 6, 7], "6.1.2.2.S": [4, 3, 5], "6.1.2.2.L": [2, 1, 2], "6.1.5.N": [2, 1, 1], "6.2.4.A": [6.5, 4.0, 4.0], "6.2.5.A": [1.5, 1.0, 0.7], "6.2.6.A": [1.5, 1.0, 1.0], "6.2.6.U": [2, "", ""], "9.1.NS1": [3, 3, 2], "9.1.NS2": [1, 0, 1], "9.1.S4": [60, 58, 57]}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={meta:{},q:{},v:{}},tab=4,isSample=false;
+const COL={Y:'var(--Y)',C:'var(--C)',W:'var(--W)',D:'var(--D)'};
+function save(){try{localStorage.setItem('sarT1',JSON.stringify({st,tab,isSample}))}catch(e){}}
+function msg(t){$('msg').textContent=t}
+function renderSummary(){
+ const R=compute(st);$('tot').innerHTML=esc(R.tot.toFixed(1))+'<small> / 1000</small>';
+ $('chips').innerHTML=['Y','C','W','D'].map(g=>`<span class="chip" style="background:${COL[g]}">${R.cnt[g]} × ${g}</span>`).join('');
+ const o=$('out');o.style.background=R.out===6?'#1E7B4A22':R.out===3?'#2f6fb522':'#C01F2F22';
+ o.innerHTML=(R.out===6?'Indicative: accreditation for 6 years':R.out===3?'Indicative: accreditation for 3 years':'Indicative: not yet at accreditation level')+'<small>Tier-I grade rule – 6 years: ≥ 7 Y, no W/D · 3 years: ≥ 4 Y, no D</small>';
+ const er=parseFloat(R.kpi['Enrolment ratio'])||0,sfr=parseFloat(R.kpi['Student–faculty ratio'])||0;
+ $('pq').innerHTML=[[er>=60,'Average enrolment ≥ 60 % ('+er.toFixed(1)+' %)'],[sfr>0&&sfr<=20,'SFR ≤ 20 : 1 for 6-year award ('+(sfr?sfr.toFixed(1):'–')+')'],[R.subs.find(s=>s.id==='5.3').m>0,'At least one Professor or Associate Professor in cadre']].map(([ok,t])=>`<li>${ok?'✔':'✖'} ${esc(t)}</li>`).join('');
+ $('crit').innerHTML=R.crit.map(c=>`<div class="crow" data-c="${c.id}" role="button" tabindex="0"><div class="cn">${c.id}. ${esc(c.t)}</div><div class="track"><div class="fill" style="width:${Math.min(100,c.p).toFixed(1)}%;background:${COL[c.g]}"></div><div class="mk" style="left:60%"></div><div class="mk" style="left:75%"></div></div><div class="cv">${c.s.toFixed(1)}<small style="color:var(--mut);font-weight:600">/${c.max}</small><span style="background:${COL[c.g]}">${c.g}</span></div></div>`).join('');
+ const lost=R.subs.map(s=>({...s,g:s.max-s.m})).filter(s=>s.g>0.01).sort((a,b)=>b.g-a.g).slice(0,8);const mx=lost[0]?lost[0].g:1;
+ $('lostL').innerHTML=lost.length?lost.map(s=>`<div class="lr"><span class="ids">${esc(s.id)}</span><div><div style="font-size:13px">${esc(s.t)}</div><div class="track"><div class="fill" style="width:${(s.g/mx*100).toFixed(1)}%;background:var(--red)"></div></div></div><b>−${s.g.toFixed(1)}</b></div>`).join(''):'<p>No marks lost – full score.</p>';
+ const kp=Object.entries(R.kpi);$('kpi').innerHTML=kp.length?kp.map(([k,v])=>`<tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)">${esc(k)}</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:800">${esc(v)}</td></tr>`).join(''):'<tr><td>Enter data in Criteria 4–6 to see indicators.</td></tr>';
+ $('tabs').querySelectorAll('.tab').forEach(b=>{const c=R.crit.find(x=>x.id==b.dataset.c);b.querySelector('i').textContent=c.s.toFixed(0)+'/'+c.max});
+ R.subs.forEach(s=>{const e=$('sc_'+s.id);if(e)e.innerHTML=s.m.toFixed(2)+' <small>/ '+s.max+'</small>';const d=$('rs_'+s.id);if(d)d.textContent=s.d});
+ $('sNote').textContent=isSample?'Sample data for an illustrative programme – replace with your own figures or upload your Excel file.':'';
+ save()}
+function renderTabs(){$('tabs').innerHTML=SCHEMA.map(c=>`<button class="tab" role="tab" data-c="${c.id}" aria-selected="${c.id===tab}">C${c.id} ${esc(c.t)}<i></i></button>`).join('')}
+function renderPanel(){
+ const c=SCHEMA.find(x=>x.id===tab);
+ $('panel').innerHTML=c.subs.map(b=>{
+  const head=`<div class="sh"><h3><em>${b.id}</em>${esc(b.t)}</h3><div class="sc" id="sc_${b.id}"></div></div>`;
+  if(b.type==='q'){const v=st.q[b.id]??'';return `<div class="sub">${head}<div class="hint">Self-assessed marks (max ${b.max}) based on evidence you hold.</div><div class="qrow"><input type="range" min="0" max="${b.max}" step="0.5" value="${n(v)}" data-q="${b.id}" id="r_${b.id}" aria-label="${esc(b.id)} marks slider"><input class="num" type="number" min="0" max="${b.max}" step="0.5" value="${esc(v)}" data-q="${b.id}" id="q_${b.id}" aria-label="${esc(b.id)} marks"></div></div>`}
+  const tr=b.rows.map(([k,l])=>`<tr><td>${esc(l)}</td>${[0,1,2].map(i=>`<td><input class="num" type="number" step="any" id="v_${b.id}_${k}_${i}" data-v="${b.id}.${k}" data-i="${i}" value="${esc((st.v[b.id+'.'+k]||[])[i]??'')}" aria-label="${esc(l)} ${b.yrs[i]}"></td>`).join('')}</tr>`).join('');
+  return `<div class="sub">${head}${b.h?`<div class="hint">${esc(b.h)}</div>`:''}<div class="scroll"><table class="dt"><thead><tr><th>Item</th>${b.yrs.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>${tr}</tbody></table></div><div class="res" id="rs_${b.id}"></div></div>`}).join('');
+ renderSummary()}
+function setTab(t){tab=t;$('tabs').querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.c==t));renderPanel()}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setTab(+b.dataset.c)});
+$('crit').addEventListener('click',e=>{const r=e.target.closest('.crow');if(r){setTab(+r.dataset.c);$('editor').scrollIntoView({behavior:'smooth'})}});
+$('crit').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('.crow');if(r){setTab(+r.dataset.c);$('editor').scrollIntoView()}}});
+$('panel').addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.q){st.q[t.dataset.q]=t.value===''?'':+t.value;const o=t.type==='range'?$('q_'+t.dataset.q):$('r_'+t.dataset.q);if(o)o.value=t.value}
+ else if(t.dataset.v){const k=t.dataset.v;(st.v[k]=st.v[k]||['','',''])[+t.dataset.i]=t.value===''?'':+t.value}
+ isSample=false;renderSummary()});
+['mProg','mInst'].forEach(i=>$(i).addEventListener('input',e=>{st.meta[i]=e.target.value;save()}));
+function load(s,sample){st={meta:s.meta||{},q:s.q||{},v:s.v||{}};isSample=!!sample;$('mProg').value=st.meta.mProg||'';$('mInst').value=st.meta.mInst||'';renderTabs();renderPanel()}
+$('bEx').onclick=()=>{load(JSON.parse(JSON.stringify(SAMPLE)),true);msg('Sample programme loaded – change any value to see the effect.')};
+$('bClr').onclick=()=>{load({},false);msg('All values cleared.')};
+// ---- Excel layout ----
+function toRows(){const R=[['Key','Criterion','Parameter','Year 1','Year 2','Year 3','Marks (self-assessed)','Max','Years / help']];
+ R.push(['meta.mProg','Meta','Programme name','','','',st.meta.mProg||'','','']);R.push(['meta.mInst','Meta','Institution','','','',st.meta.mInst||'','','']);
+ for(const c of SCHEMA)for(const b of c.subs){if(b.type==='q')R.push([b.id,'C'+c.id,b.t,'','','',st.q[b.id]??'',b.max,'Enter marks 0–'+b.max]);
+  else for(const [k,l] of b.rows){const v=st.v[b.id+'.'+k]||[];R.push([b.id+'.'+k,'C'+c.id,b.id+' '+b.t+' – '+l,v[0]??'',v[1]??'',v[2]??'','',b.max,'Years: '+b.yrs.join(', ')])}}
+ return R}
+function fromRows(rows){const h=rows[0].map(x=>String(x).trim().toLowerCase());const ki=h.indexOf('key');if(ki<0)throw new Error('No "Key" column found');
+ const yi=[h.findIndex(x=>x.startsWith('year 1')),h.findIndex(x=>x.startsWith('year 2')),h.findIndex(x=>x.startsWith('year 3'))],mi=h.findIndex(x=>x.startsWith('marks'));
+ const s={meta:{},q:{},v:{}};const ids=new Set(SCHEMA.flatMap(c=>c.subs.filter(b=>b.type==='q').map(b=>b.id)));let k=0;
+ for(const r of rows.slice(1)){const key=String(r[ki]??'').trim();if(!key)continue;
+  if(key.startsWith('meta.')){s.meta[key.slice(5)]=String(r[mi]??'');continue}
+  if(ids.has(key)){const v=r[mi];if(v!==''&&v!=null){s.q[key]=n(v);k++}continue}
+  s.v[key]=yi.map(i=>{const v=r[i];return v===''||v==null?'':n(v)});k++}
+ return [s,k]}
+$('fileIn').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{
+ let s,k;if(/\.json$/i.test(f.name)){s=JSON.parse(await f.text());k=1}
+ else{if(!window.XLSX)throw new Error('Excel reader did not load – check your connection');const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const ws=wb.Sheets['SAR_Input']||wb.Sheets[wb.SheetNames[0]];[s,k]=fromRows(XLSX.utils.sheet_to_json(ws,{header:1,defval:''}))}
+ load(s,false);msg('Loaded '+f.name+' ('+k+' values).')}catch(err){msg('Could not read that file: '+err.message)}e.target.value=''});
+let dl=null;(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){}})();
+$('bDl').onclick=async()=>{const rows=toRows();
+ if(!window.XLSX){msg('Excel writer did not load.');return}
+ const wb=XLSX.utils.book_new();const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:12},{wch:9},{wch:62},{wch:9},{wch:9},{wch:9},{wch:12},{wch:6},{wch:28}];XLSX.utils.book_append_sheet(wb,ws,'SAR_Input');
+ const R=compute(st);const sum=[['Criterion','Max','Score','%','Grade']].concat(R.crit.map(c=>['C'+c.id+' '+c.t,c.max,c.s,Math.round(c.p*10)/10,c.g])).concat([['Total',1000,R.tot,'','']]);
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sum),'Score_Summary');
+ const buf=XLSX.write(wb,{type:'array',bookType:'xlsx'});const name=(st.meta.mProg||'SAR_TierI').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')+'_SAR_input.xlsx';
+ if(dl){try{await dl.save({filename:name,data:new Uint8Array(buf)});msg('Saved '+name)}catch(e){msg(e.code==='declined'?'Download cancelled.':'Download not available here.')}}
+ else{const b=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();msg('Download started (if your browser allows it).')}};
+// boot
+const boot=d=>{let s=null;try{s=d&&d.st?d:JSON.parse(localStorage.getItem('sarT1')||'null')}catch(e){}
+ if(s&&s.st){tab=s.tab||4;load(s.st,s.isSample)}else{tab=4;load(JSON.parse(JSON.stringify(SAMPLE)),true)}}
+const h=window.claude?.hot;h?.snapshot?.(()=>({st,tab,isSample}));h?.ready?h.ready(boot):boot(h?.data);
+}
+}
+</script>
+</body>
+</html>
