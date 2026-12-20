@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- saved from url=(0051)https://skmaha123.github.io/NBASARSimulator-tier-I/ -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NBA SAR Tier-I score simulator</title>
 <meta name="claude:search" content="An interactive calculator that estimates a UG engineering programme's NBA SAR Tier-I score out of 1000 across nine criteria. Users load a sample programme or upload an Excel file of their own data, edit enrolment, success rate, placement, faculty and other figures, and watch criterion scores, Y/C/W/D grades and the indicative accreditation outcome update live. Purple and gold dashboard with score bars and a marks-lost list.">
-<link rel="preconnect" href="https://fonts.googleapis.com/">
-<link href="./NBA SAR Tier-I score simulator_files/css2" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f5fb,#120b1a);--card:light-dark(#fff,#1d1428);--ink:light-dark(#1b1424,#efeaf6);--mut:light-dark(#5e566b,#b3a9c2);--line:light-dark(#e4def0,#342a42);--pur:#3A1D64;--pur2:light-dark(#3A1D64,#b79cf0);--gold:#FFC000;--red:#C01F2F;--Y:#1E7B4A;--C:#2f6fb5;--W:#d08a00;--D:#C01F2F;--soft:light-dark(#efe9f8,#2a1f38)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -40,7 +40,7 @@ header p{margin:6px 0 0;color:#ddd2f2;max-width:60ch}
  <div class="bar">
   <button class="b1" id="bEx">Load sample programme</button>
   <label class="b2" style="display:inline-flex;align-items:center;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer">Upload Excel<input type="file" id="fileIn" accept=".xlsx,.xls,.csv,.json"></label>
-  <a class="b2" href="https://skmaha123.github.io/NBASARSimulator-tier-I/NBA_SAR_TierI_Sample_Input.xlsx" download="" style="display:inline-flex;align-items:center;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700;text-decoration:none">Sample Excel file</a>
+  <a class="b2" href="NBA_SAR_TierI_Sample_Input.xlsx" download style="display:inline-flex;align-items:center;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700;text-decoration:none">Sample Excel file</a>
   <button class="b2" id="bDl">Download as Excel</button>
   <button class="b2" id="bClr">Clear all</button>
  </div>
@@ -77,10 +77,10 @@ header p{margin:6px 0 0;color:#ddd2f2;max-width:60ch}
 <section class="hero">
  <div class="card">
   <div style="font-weight:700;color:var(--mut)">Estimated SAR score</div>
-  <div class="big" id="tot">0.0<small> / 1000</small></div>
-  <div class="chips" id="chips"><span class="chip" style="background:var(--Y)">0 × Y</span><span class="chip" style="background:var(--C)">0 × C</span><span class="chip" style="background:var(--W)">0 × W</span><span class="chip" style="background:var(--D)">9 × D</span></div>
-  <div class="out" id="out" style="background: rgba(192, 31, 47, 0.133);">Indicative: not yet at accreditation level<small>Tier-I grade rule – 6 years: ≥ 7 Y, no W/D · 3 years: ≥ 4 Y, no D</small></div>
-  <ul class="pq" id="pq"><li>✖ Average enrolment ≥ 60 % (0.0 %)</li><li>✖ SFR ≤ 20 : 1 for 6-year award (–)</li><li>✖ At least one Professor or Associate Professor in cadre</li></ul>
+  <div class="big" id="tot">0<small> / 1000</small></div>
+  <div class="chips" id="chips"></div>
+  <div class="out" id="out"></div>
+  <ul class="pq" id="pq"></ul>
   <div class="meta">
    <div><label for="mProg">Programme</label><input id="mProg" placeholder="e.g. B.Tech Aerospace Engg"></div>
    <div><label for="mInst">Institution</label><input id="mInst" placeholder="Institution name"></div>
@@ -88,8 +88,8 @@ header p{margin:6px 0 0;color:#ddd2f2;max-width:60ch}
  </div>
  <div class="card">
   <h2 style="font-size:22px">Score by criterion</h2>
-  <div id="crit"><div class="crow" data-c="1" role="button" tabindex="0"><div class="cn">1. Outcome-Based Curriculum</div><div class="track"><div class="fill" style="width:0.0%;background:var(--D)"></div><div class="mk" style="left:60%"></div><div class="mk" style="left:75%"></div></div><div class="cv">0.0<small style="color:var(--mut);font-weight:600">/120</small><span style="background:var(--D)">D</span></div></div><div class="crow" data-c="2" role="button" tabindex="0"><div class="cn">2. Outcome-Based Teaching–Learning</div><div class="track"><div class="fill" style="width:0.0%;background:var(--D)"></div><div class="mk" style="left:60%"></div><div class="mk" style="left:75%"></div></div><div class="cv">0.0<small style="color:var(--mut);font-weight:600">/120</small><span style="background:var(--D)">D</span></div></div><div class="crow" data-c="3" role="button" tabindex="0"><div class="cn">3. Outcome-Based Assessment</div><div class="track"><div class="fill" style="width:0.0%;background:var(--D)"></div><div class="mk" style="left:60%"></div><div class="mk" style="left:75%"></div></div><div class="cv">0.0<small style="color:var(--mut);font-weight:600">/120</small><span style="background:var(--D)">D</span></div></div><div class="crow" data-c="4" role="button" tabindex="0"><div class="cn">4. Students' Performance</div><div class="track"><div class="fill" style="width:0.0%;background:var(--D)"></div><div class="mk" style="left:60%"></div><div class="mk" style="left:75%"></div></div><div class="cv">0.0<small style="color:var(--mut);font-weight:600">/120</small><span style="background:var(--D)">D</span></div></div><div class="crow" data-c="5" role="button" tabindex="0"><div class="cn">5. Faculty Information</div><div class="track"><div class="fill" style="width:0.0%;background:var(--D)"></div><div class="mk" style="left:60%"></div><div class="mk" style="left:75%"></div></div><div class="cv">0.0<small style="color:var(--mut);font-weight:600">/100</small><span style="background:var(--D)">D</span></div></div><div class="crow" data-c="6" role="button" tabindex="0"><div class="cn">6. Faculty Contributions</div><div class="track"><div class="fill" style="width:0.0%;background:var(--D)"></div><div class="mk" style="left:60%"></div><div class="mk" style="left:75%"></div></div><div class="cv">0.0<small style="color:var(--mut);font-weight:600">/120</small><span style="background:var(--D)">D</span></div></div><div class="crow" data-c="7" role="button" tabindex="0"><div class="cn">7. Facilities and Technical Support</div><div class="track"><div class="fill" style="width:0.0%;background:var(--D)"></div><div class="mk" style="left:60%"></div><div class="mk" style="left:75%"></div></div><div class="cv">0.0<small style="color:var(--mut);font-weight:600">/100</small><span style="background:var(--D)">D</span></div></div><div class="crow" data-c="8" role="button" tabindex="0"><div class="cn">8. Continuous Improvement</div><div class="track"><div class="fill" style="width:0.0%;background:var(--D)"></div><div class="mk" style="left:60%"></div><div class="mk" style="left:75%"></div></div><div class="cv">0.0<small style="color:var(--mut);font-weight:600">/80</small><span style="background:var(--D)">D</span></div></div><div class="crow" data-c="9" role="button" tabindex="0"><div class="cn">9. Student Support and Governance</div><div class="track"><div class="fill" style="width:0.0%;background:var(--D)"></div><div class="mk" style="left:60%"></div><div class="mk" style="left:75%"></div></div><div class="cv">0.0<small style="color:var(--mut);font-weight:600">/120</small><span style="background:var(--D)">D</span></div></div></div>
-  <div class="leg">Lines mark 60 % (C) and 75 % (Y). Grades: Y ≥ 75 %, C 60–75 %, W 40–60 %, D &lt; 40 %. Click a criterion to edit it.</div>
+  <div id="crit"></div>
+  <div class="leg">Lines mark 60 % (C) and 75 % (Y). Grades: Y ≥ 75 %, C 60–75 %, W 40–60 %, D &lt; 40 % (<a href="#faq" style="color:var(--pur2)">what these mean</a>). Click a criterion to edit it.</div>
  </div>
 </section>
 
@@ -102,8 +102,8 @@ header p{margin:6px 0 0;color:#ddd2f2;max-width:60ch}
 .ids{font-weight:800;color:var(--pur2)}
 </style>
 <section class="lost">
- <div class="card"><h2 style="font-size:20px">Where marks are lost</h2><p style="margin:4px 0 8px;color:var(--mut);font-size:14px">Sub-criteria with the largest gap to maximum – the first places to act.</p><div id="lostL"><div class="lr"><span class="ids">7.1</span><div><div style="font-size:13px">Laboratories and technical manpower</div><div class="track"><div class="fill" style="width:100.0%;background:var(--red)"></div></div></div><b>−40.0</b></div><div class="lr"><span class="ids">4.6</span><div><div style="font-size:13px">Placement, higher studies and entrepreneurship</div><div class="track"><div class="fill" style="width:75.0%;background:var(--red)"></div></div></div><b>−30.0</b></div><div class="lr"><span class="ids">5.1</span><div><div style="font-size:13px">Student–faculty ratio</div><div class="track"><div class="fill" style="width:75.0%;background:var(--red)"></div></div></div><b>−30.0</b></div><div class="lr"><span class="ids">2.2</span><div><div style="font-size:13px">Quality of capstone projects</div><div class="track"><div class="fill" style="width:62.5%;background:var(--red)"></div></div></div><b>−25.0</b></div><div class="lr"><span class="ids">3.8</span><div><div style="font-size:13px">PO / PSO attainment (direct + indirect)</div><div class="track"><div class="fill" style="width:62.5%;background:var(--red)"></div></div></div><b>−25.0</b></div><div class="lr"><span class="ids">5.2</span><div><div style="font-size:13px">Faculty qualification (FQI)</div><div class="track"><div class="fill" style="width:62.5%;background:var(--red)"></div></div></div><b>−25.0</b></div><div class="lr"><span class="ids">5.3</span><div><div style="font-size:13px">Faculty cadre proportion (1 : 2 : 6)</div><div class="track"><div class="fill" style="width:62.5%;background:var(--red)"></div></div></div><b>−25.0</b></div><div class="lr"><span class="ids">2.1</span><div><div style="font-size:13px">Quality of teaching–learning process</div><div class="track"><div class="fill" style="width:50.0%;background:var(--red)"></div></div></div><b>−20.0</b></div></div></div>
- <div class="card"><h2 style="font-size:20px">Key computed indicators</h2><p style="margin:4px 0 8px;color:var(--mut);font-size:14px">Three-year averages from the data we entered.</p><div class="scroll"><table id="kpi" style="width:100%;border-collapse:collapse;font-size:14px"><tbody><tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)">Enrolment ratio</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:800">0.00%</td></tr><tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)">Success rate</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:800">0.00%</td></tr><tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)">API – first year</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:800">0.00</td></tr><tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)">API – second year</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:800">0.00</td></tr><tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)">API – third year</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:800">0.00</td></tr><tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)">Placement index</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:800">0.00%</td></tr><tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)">Student–faculty ratio</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:800">0.00 : 1</td></tr><tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)">FQI</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:800">0.00</td></tr><tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)">Sponsored research</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:800">₹0.00 lakh</td></tr><tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)">Consultancy</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:800">₹0.00 lakh</td></tr></tbody></table></div></div>
+ <div class="card"><h2 style="font-size:20px">Where marks are lost</h2><p style="margin:4px 0 8px;color:var(--mut);font-size:14px">Sub-criteria with the largest gap to maximum – the first places to act.</p><div id="lostL"></div></div>
+ <div class="card"><h2 style="font-size:20px">Key computed indicators</h2><p style="margin:4px 0 8px;color:var(--mut);font-size:14px">Three-year averages from the data you entered.</p><div class="scroll"><table id="kpi" style="width:100%;border-collapse:collapse;font-size:14px"></table></div></div>
 </section>
 
 <style>
@@ -130,8 +130,8 @@ header p{margin:6px 0 0;color:#ddd2f2;max-width:60ch}
 </style>
 <section id="editor" style="padding-bottom:30px">
  <h2 style="font-size:26px;margin:8px 0">Enter or change data</h2>
- <div class="tabs" role="tablist" id="tabs"><button class="tab" role="tab" data-c="1" aria-selected="false">C1 Outcome-Based Curriculum<i>0/120</i></button><button class="tab" role="tab" data-c="2" aria-selected="true">C2 Outcome-Based Teaching–Learning<i>0/120</i></button><button class="tab" role="tab" data-c="3" aria-selected="false">C3 Outcome-Based Assessment<i>0/120</i></button><button class="tab" role="tab" data-c="4" aria-selected="false">C4 Students' Performance<i>0/120</i></button><button class="tab" role="tab" data-c="5" aria-selected="false">C5 Faculty Information<i>0/100</i></button><button class="tab" role="tab" data-c="6" aria-selected="false">C6 Faculty Contributions<i>0/120</i></button><button class="tab" role="tab" data-c="7" aria-selected="false">C7 Facilities and Technical Support<i>0/100</i></button><button class="tab" role="tab" data-c="8" aria-selected="false">C8 Continuous Improvement<i>0/80</i></button><button class="tab" role="tab" data-c="9" aria-selected="false">C9 Student Support and Governance<i>0/120</i></button></div>
- <div id="panel"><div class="sub"><div class="sh"><h3><em>2.1</em>Quality of teaching–learning process</h3><div class="sc" id="sc_2.1">0.00 <small>/ 20</small></div></div><div class="hint">Self-assessed marks (max 20) based on evidence we hold.</div><div class="qrow"><input type="range" min="0" max="20" step="0.5" value="0" data-q="2.1" id="r_2.1" aria-label="2.1 marks slider"><input class="num" type="number" min="0" max="20" step="0.5" value="" data-q="2.1" id="q_2.1" aria-label="2.1 marks"></div></div><div class="sub"><div class="sh"><h3><em>2.2</em>Quality of capstone projects</h3><div class="sc" id="sc_2.2">0.00 <small>/ 25</small></div></div><div class="hint">Self-assessed marks (max 25) based on evidence we hold.</div><div class="qrow"><input type="range" min="0" max="25" step="0.5" value="0" data-q="2.2" id="r_2.2" aria-label="2.2 marks slider"><input class="num" type="number" min="0" max="25" step="0.5" value="" data-q="2.2" id="q_2.2" aria-label="2.2 marks"></div></div><div class="sub"><div class="sh"><h3><em>2.3</em>Internship / industrial training</h3><div class="sc" id="sc_2.3">0.00 <small>/ 10</small></div></div><div class="hint">Self-assessed marks (max 10) based on evidence we hold.</div><div class="qrow"><input type="range" min="0" max="10" step="0.5" value="0" data-q="2.3" id="r_2.3" aria-label="2.3 marks slider"><input class="num" type="number" min="0" max="10" step="0.5" value="" data-q="2.3" id="q_2.3" aria-label="2.3 marks"></div></div><div class="sub"><div class="sh"><h3><em>2.4</em>Seminars and mini / micro projects</h3><div class="sc" id="sc_2.4">0.00 <small>/ 10</small></div></div><div class="hint">Self-assessed marks (max 10) based on evidence we hold.</div><div class="qrow"><input type="range" min="0" max="10" step="0.5" value="0" data-q="2.4" id="r_2.4" aria-label="2.4 marks slider"><input class="num" type="number" min="0" max="10" step="0.5" value="" data-q="2.4" id="q_2.4" aria-label="2.4 marks"></div></div><div class="sub"><div class="sh"><h3><em>2.5</em>Case studies and real-life examples</h3><div class="sc" id="sc_2.5">0.00 <small>/ 10</small></div></div><div class="hint">Self-assessed marks (max 10) based on evidence we hold.</div><div class="qrow"><input type="range" min="0" max="10" step="0.5" value="0" data-q="2.5" id="r_2.5" aria-label="2.5 marks slider"><input class="num" type="number" min="0" max="10" step="0.5" value="" data-q="2.5" id="q_2.5" aria-label="2.5 marks"></div></div><div class="sub"><div class="sh"><h3><em>2.6</em>SWAYAM / NPTEL / MOOC and self-learning</h3><div class="sc" id="sc_2.6">0.00 <small>/ 10</small></div></div><div class="hint">Self-assessed marks (max 10) based on evidence we hold.</div><div class="qrow"><input type="range" min="0" max="10" step="0.5" value="0" data-q="2.6" id="r_2.6" aria-label="2.6 marks slider"><input class="num" type="number" min="0" max="10" step="0.5" value="" data-q="2.6" id="q_2.6" aria-label="2.6 marks"></div></div><div class="sub"><div class="sh"><h3><em>2.7</em>Complex engineering problems with sustainability goals</h3><div class="sc" id="sc_2.7">0.00 <small>/ 20</small></div></div><div class="hint">Self-assessed marks (max 20) based on evidence we hold.</div><div class="qrow"><input type="range" min="0" max="20" step="0.5" value="0" data-q="2.7" id="r_2.7" aria-label="2.7 marks slider"><input class="num" type="number" min="0" max="20" step="0.5" value="" data-q="2.7" id="q_2.7" aria-label="2.7 marks"></div></div><div class="sub"><div class="sh"><h3><em>2.8</em>Industry–institute partnership</h3><div class="sc" id="sc_2.8">0.00 <small>/ 15</small></div></div><div class="hint">Self-assessed marks (max 15) based on evidence we hold.</div><div class="qrow"><input type="range" min="0" max="15" step="0.5" value="0" data-q="2.8" id="r_2.8" aria-label="2.8 marks slider"><input class="num" type="number" min="0" max="15" step="0.5" value="" data-q="2.8" id="q_2.8" aria-label="2.8 marks"></div></div></div>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div id="panel"></div>
  <p class="sampleNote" id="sNote"></p>
 </section>
 
@@ -141,15 +141,94 @@ footer .wrap{padding:18px}
 footer a{color:var(--gold)}
 details summary{cursor:pointer;font-weight:700;color:#fff}
 </style>
+<style>
+.faq{padding:6px 0 34px}
+.faq h2{font-size:26px;margin:8px 0 4px}
+.faq>p{color:var(--mut);margin:0 0 12px;max-width:760px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--ink)}
+.faq details p,.faq details li{font-size:15px;max-width:820px}
+.faq table{border-collapse:collapse;font-size:14.5px;margin:8px 0;width:100%}
+.faq th,.faq td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.faq th{font-size:13px;color:var(--mut)}
+.g{display:inline-block;min-width:26px;text-align:center;color:#fff;font-weight:800;border-radius:6px;padding:1px 6px}
+@media(max-width:600px){.faq table{font-size:13px}}
+</style>
+<section class="faq" id="faq">
+ <h2>Frequently asked questions</h2>
+ <p>How to read the grades, the score and the outcome this simulator shows.</p>
+ <details open><summary>What do Y, C, W and D mean?</summary>
+  <p>They are the four grades NBA evaluators give each criterion in the visit report. The simulator applies them to every criterion's score.</p>
+  <div class="scroll"><table><thead><tr><th>Grade</th><th>Meaning</th><th>Implication</th><th>Band used here</th></tr></thead><tbody>
+  <tr><td><span class="g" style="background:var(--Y)">Y</span></td><td>Compliance</td><td>The criterion fully meets NBA expectations.</td><td>≥ 75 % of the criterion's marks</td></tr>
+  <tr><td><span class="g" style="background:var(--C)">C</span></td><td>Concern</td><td>Compliant now, but there is a risk it may slip unless improved.</td><td>60 % to under 75 %</td></tr>
+  <tr><td><span class="g" style="background:var(--W)">W</span></td><td>Weakness</td><td>Compliance is inadequate and needs corrective action before the next visit.</td><td>40 % to under 60 %</td></tr>
+  <tr><td><span class="g" style="background:var(--D)">D</span></td><td>Deficiency</td><td>The criterion is not complied with. This is a serious gap.</td><td>Under 40 %</td></tr>
+  </tbody></table></div>
+ </details>
+ <details><summary>How is the indicative outcome decided?</summary>
+  <ul><li><b>6 years:</b> at least 7 criteria graded Y, and no W or D.</li><li><b>3 years:</b> at least 4 criteria graded Y, and no D.</li><li><b>Not accredited:</b> anything below that, or any D.</li></ul>
+  <p>The four grade names are NBA's. The percentage bands are this simulator's working convention, because NBA does not publish a fixed mark-to-grade conversion. The evaluation team grades each criterion on its own judgement and NBA also checks eligibility conditions, so treat the outcome as a practice estimate, not a prediction.</p>
+ </details>
+ <details open><summary>Where do we stand right now? (live)</summary>
+  <p>Each criterion with its grade and the marks we need to reach the next grade, from the data in this page. Criteria are ordered by the decision rule: fix D first, then W, then the C closest to Y.</p>
+  <div class="scroll"><table id="faqGap"></table></div>
+  <p id="faqNext" style="font-weight:600"></p>
+ </details>
+ <details><summary>Which outcome do our grade counts lead to?</summary>
+  <div class="scroll"><table><thead><tr><th>Grade pattern across the 9 criteria</th><th>Indicative outcome</th><th>Decision</th></tr></thead><tbody>
+  <tr><td>7 or more <span class="g" style="background:var(--Y)">Y</span>, no <span class="g" style="background:var(--W)">W</span>, no <span class="g" style="background:var(--D)">D</span></td><td><b>6 years</b></td><td>Ready to apply. Keep evidence current.</td></tr>
+  <tr><td>4 or more Y, no D (W allowed), or 7+ Y with a W</td><td><b>3 years</b></td><td>Apply only if 3 years is acceptable; otherwise clear every W first.</td></tr>
+  <tr><td>Fewer than 4 Y, or any D</td><td><b>Not accredited</b></td><td>Do not apply yet. Close the D and lift weak criteria.</td></tr>
+  </tbody></table></div>
+ </details>
+ <details><summary>What do we do for each grade?</summary>
+  <div class="scroll"><table><thead><tr><th>Grade</th><th>Decision</th><th>Who leads</th><th>By when</th></tr></thead><tbody>
+  <tr><td><span class="g" style="background:var(--Y)">Y</span></td><td>Sustain. Keep records and evidence up to date every year.</td><td>Criterion coordinator</td><td>Annual review</td></tr>
+  <tr><td><span class="g" style="background:var(--C)">C</span></td><td>Strengthen. Close the gap to 75 % with targeted actions on the weakest sub-criteria.</td><td>Criterion coordinator with HoD</td><td>Within one semester</td></tr>
+  <tr><td><span class="g" style="background:var(--W)">W</span></td><td>Correct. Written action plan with owners, dates and evidence; review monthly.</td><td>HoD with IQAC</td><td>Before the SAR is submitted</td></tr>
+  <tr><td><span class="g" style="background:var(--D)">D</span></td><td>Stop and fix. Treat as a blocker; escalate for resources if needed.</td><td>Dean / Principal with IQAC</td><td>Before deciding to apply</td></tr>
+  </tbody></table></div>
+  <p>The owners and timelines are a suggested working pattern; adapt them to our IQAC structure.</p>
+ </details>
+ <details><summary>How many marks does each criterion need for Y, C and W?</summary>
+  <div class="scroll"><table><thead><tr><th>Criterion</th><th>Max</th><th>Y (≥ 75 %)</th><th>C (≥ 60 %)</th><th>W (≥ 40 %)</th></tr></thead><tbody id="faqBands"></tbody></table></div>
+ </details>
+ <details><summary>Should we apply now or wait?</summary>
+  <div class="scroll"><table><thead><tr><th>Situation</th><th>Suggested decision</th></tr></thead><tbody>
+  <tr><td>6-year pattern, and every Y is at least 3 marks above its threshold</td><td>Apply. The result is robust to small differences in the evaluators' judgement.</td></tr>
+  <tr><td>6-year pattern, but one or two Y criteria are within 3 marks of 75 %</td><td>Apply after strengthening evidence for those borderline criteria; a single downgrade to C still keeps 6 years only if 7 Y remain.</td></tr>
+  <tr><td>3-year pattern, and the gap to 6 years is small (one or two W to clear)</td><td>Consider waiting one cycle (6–12 months) and applying for 6 years.</td></tr>
+  <tr><td>3-year pattern with several W or a large gap</td><td>Apply for 3 years and use the visit feedback to plan the next cycle.</td></tr>
+  <tr><td>Any D, or fewer than 4 Y</td><td>Do not apply. Fix the gaps first.</td></tr>
+  </tbody></table></div>
+  <p>These are planning suggestions built on the simulator's grade bands, not NBA rules.</p>
+ </details>
+ <details><summary>Which marks are calculated and which do we enter?</summary>
+  <p>Formula-based items (4.1–4.6, 5.1–5.5, 6.1.2.2, 6.1.5, 6.2.4–6.2.6 and 9.1) are calculated from the raw data for three academic years. All other items are self-assessed marks. Enter what the evidence we hold would justify, not what we hope the team will award.</p>
+ </details>
+ <details><summary>Where should we act first?</summary>
+  <p>Start with any criterion graded D, then W: one D blocks accreditation and one W blocks 6 years. Next, use "Where marks are lost" to find the sub-criteria with the largest gap to maximum. A criterion just under 75 % (a C) is often the cheapest way to gain another Y.</p>
+ </details>
+ <details><summary>Does a high total guarantee accreditation?</summary>
+  <p>No. The outcome depends on the grade of each criterion, not only on the total out of 1000. A programme can score well overall and still miss 6 years because a single criterion is graded W or D.</p>
+ </details>
+ <details><summary>How do we try a what-if scenario?</summary>
+  <p>Change any number in "Enter or change data". The score, grades and outcome update at once. Use "Download as Excel" to save a version, and "Upload Excel" to compare departments or years.</p>
+ </details>
+ <details><summary>Is our data sent anywhere?</summary>
+  <p>No. All calculations run in the browser. An uploaded Excel file is read on this device only.</p>
+ </details>
+</section>
 </main>
 <footer><div class="wrap">
  <details><summary>How the score is computed and what to keep in mind</summary>
- <p>Structure and formulas follow NBA's SAR format for UG Engineering, Tier-I (GAPC v4.0, August 2024). Formula-based items (4.1–4.6, 5.1–5.5, 6.1.2.2, 6.1.5, 6.2.4–6.2.6, 9.1) are calculated from wer data; all other items are wer self-assessed marks, which evaluators award against evidence. Grades: Y ≥ 75 %, C 60–&lt;75 %, W 40–&lt;60 %, D &lt; 40 % of a criterion's marks. The indicative outcome uses the Tier-I grade rule (6 years: at least 7 Y, no W, no D; 3 years: at least 4 Y and no D). NBA also applies eligibility conditions and makes the final decision, so treat the result as a practice estimate, not a prediction.</p>
+ <p>Structure and formulas follow NBA's SAR format for UG Engineering, Tier-I (GAPC v4.0, August 2024). Formula-based items (4.1–4.6, 5.1–5.5, 6.1.2.2, 6.1.5, 6.2.4–6.2.6, 9.1) are calculated from your data; all other items are your self-assessed marks, which evaluators award against evidence. Grades: Y ≥ 75 %, C 60–&lt;75 %, W 40–&lt;60 %, D &lt; 40 % of a criterion's marks. The indicative outcome uses the Tier-I grade rule (6 years: at least 7 Y, no W, no D; 3 years: at least 4 Y and no D). NBA also applies eligibility conditions and makes the final decision, so treat the result as a practice estimate, not a prediction.</p>
  <p>Source: <a href="https://nbaind.org/files/2-SAR-UG-EG-T1_1%20August%202024_Format_20240801124948.pdf">NBA SAR format, UG Engineering Tier-I</a>.</p>
  </details>
 </div></footer>
 
-<script src="./NBA SAR Tier-I score simulator_files/xlsx.full.min.js.download"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
 /* ===== ENGINE START ===== */
@@ -248,6 +327,10 @@ function save(){try{localStorage.setItem('sarT1',JSON.stringify({st,tab,isSample
 function msg(t){$('msg').textContent=t}
 function renderSummary(){
  const R=compute(st);$('tot').innerHTML=esc(R.tot.toFixed(1))+'<small> / 1000</small>';
+ {const ord={D:0,W:1,C:2,Y:3},nx={D:['W',40],W:['C',60],C:['Y',75],Y:['—',100]};const rows=R.crit.map(c=>{const [g2,pc]=nx[c.g];const need=c.g==='Y'?0:Math.max(0,Math.ceil((c.max*pc/100-c.s)*10)/10);return {...c,g2,need}}).sort((a,b)=>ord[a.g]-ord[b.g]||a.need-b.need);
+ $('faqGap').innerHTML='<thead><tr><th>Criterion</th><th>Score</th><th>Grade</th><th>Marks to next grade</th></tr></thead><tbody>'+rows.map(c=>`<tr><td>C${c.id} ${esc(c.t)}</td><td>${c.s.toFixed(1)} / ${c.max}</td><td><span class="g" style="background:${COL[c.g]}">${c.g}</span></td><td>${c.g==='Y'?'At Y (margin '+(c.s-c.max*.75).toFixed(1)+')':'+'+c.need.toFixed(1)+' → '+c.g2}</td></tr>`).join('')+'</tbody>';
+ const f=rows[0];$('faqNext').textContent=R.cnt.D?`First decision: fix C${f.id} (${f.t}) — it is a D and blocks accreditation.`:R.cnt.W?`First decision: lift C${f.id} (${f.t}) by ${f.need.toFixed(1)} marks to clear the W that blocks 6 years.`:R.cnt.Y<7?`First decision: lift C${f.id} (${f.t}) by ${f.need.toFixed(1)} marks to gain a Y (need ${7-R.cnt.Y} more for 6 years).`:'All conditions for the 6-year pattern are met. Protect the Y criteria with the smallest margin.';
+ if(!$('faqBands').innerHTML)$('faqBands').innerHTML=R.crit.map(c=>`<tr><td>C${c.id} ${esc(c.t)}</td><td>${c.max}</td><td>${(c.max*.75).toFixed(0)}</td><td>${(c.max*.6).toFixed(0)}</td><td>${(c.max*.4).toFixed(0)}</td></tr>`).join('');}
  $('chips').innerHTML=['Y','C','W','D'].map(g=>`<span class="chip" style="background:${COL[g]}">${R.cnt[g]} × ${g}</span>`).join('');
  const o=$('out');o.style.background=R.out===6?'#1E7B4A22':R.out===3?'#2f6fb522':'#C01F2F22';
  o.innerHTML=(R.out===6?'Indicative: accreditation for 6 years':R.out===3?'Indicative: accreditation for 3 years':'Indicative: not yet at accreditation level')+'<small>Tier-I grade rule – 6 years: ≥ 7 Y, no W/D · 3 years: ≥ 4 Y, no D</small>';
@@ -259,7 +342,7 @@ function renderSummary(){
  const kp=Object.entries(R.kpi);$('kpi').innerHTML=kp.length?kp.map(([k,v])=>`<tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)">${esc(k)}</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:800">${esc(v)}</td></tr>`).join(''):'<tr><td>Enter data in Criteria 4–6 to see indicators.</td></tr>';
  $('tabs').querySelectorAll('.tab').forEach(b=>{const c=R.crit.find(x=>x.id==b.dataset.c);b.querySelector('i').textContent=c.s.toFixed(0)+'/'+c.max});
  R.subs.forEach(s=>{const e=$('sc_'+s.id);if(e)e.innerHTML=s.m.toFixed(2)+' <small>/ '+s.max+'</small>';const d=$('rs_'+s.id);if(d)d.textContent=s.d});
- $('sNote').textContent=isSample?'Sample data for an illustrative programme – replace with wer own figures or upload wer Excel file.':'';
+ $('sNote').textContent=isSample?'Sample data for an illustrative programme – replace with your own figures or upload your Excel file.':'';
  save()}
 function renderTabs(){$('tabs').innerHTML=SCHEMA.map(c=>`<button class="tab" role="tab" data-c="${c.id}" aria-selected="${c.id===tab}">C${c.id} ${esc(c.t)}<i></i></button>`).join('')}
 function renderPanel(){
@@ -282,7 +365,7 @@ $('panel').addEventListener('input',e=>{const t=e.target;
 function load(s,sample){st={meta:s.meta||{},q:s.q||{},v:s.v||{}};isSample=!!sample;$('mProg').value=st.meta.mProg||'';$('mInst').value=st.meta.mInst||'';renderTabs();renderPanel()}
 $('bEx').onclick=()=>{load(JSON.parse(JSON.stringify(SAMPLE)),true);msg('Sample programme loaded – change any value to see the effect.')};
 $('bClr').onclick=()=>{load({},false);msg('All values cleared.')};
-// ---- Excel lawet ----
+// ---- Excel layout ----
 function toRows(){const R=[['Key','Criterion','Parameter','Year 1','Year 2','Year 3','Marks (self-assessed)','Max','Years / help']];
  R.push(['meta.mProg','Meta','Programme name','','','',st.meta.mProg||'','','']);R.push(['meta.mInst','Meta','Institution','','','',st.meta.mInst||'','','']);
  for(const c of SCHEMA)for(const b of c.subs){if(b.type==='q')R.push([b.id,'C'+c.id,b.t,'','','',st.q[b.id]??'',b.max,'Enter marks 0–'+b.max]);
@@ -298,7 +381,7 @@ function fromRows(rows){const h=rows[0].map(x=>String(x).trim().toLowerCase());c
  return [s,k]}
 $('fileIn').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{
  let s,k;if(/\.json$/i.test(f.name)){s=JSON.parse(await f.text());k=1}
- else{if(!window.XLSX)throw new Error('Excel reader did not load – check wer connection');const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const ws=wb.Sheets['SAR_Input']||wb.Sheets[wb.SheetNames[0]];[s,k]=fromRows(XLSX.utils.sheet_to_json(ws,{header:1,defval:''}))}
+ else{if(!window.XLSX)throw new Error('Excel reader did not load – check your connection');const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const ws=wb.Sheets['SAR_Input']||wb.Sheets[wb.SheetNames[0]];[s,k]=fromRows(XLSX.utils.sheet_to_json(ws,{header:1,defval:''}))}
  load(s,false);msg('Loaded '+f.name+' ('+k+' values).')}catch(err){msg('Could not read that file: '+err.message)}e.target.value=''});
 let dl=null;(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){}})();
 $('bDl').onclick=async()=>{const rows=toRows();
@@ -308,7 +391,7 @@ $('bDl').onclick=async()=>{const rows=toRows();
  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sum),'Score_Summary');
  const buf=XLSX.write(wb,{type:'array',bookType:'xlsx'});const name=(st.meta.mProg||'SAR_TierI').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')+'_SAR_input.xlsx';
  if(dl){try{await dl.save({filename:name,data:new Uint8Array(buf)});msg('Saved '+name)}catch(e){msg(e.code==='declined'?'Download cancelled.':'Download not available here.')}}
- else{const b=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();msg('Download started (if wer browser allows it).')}};
+ else{const b=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();msg('Download started (if your browser allows it).')}};
 // boot
 const boot=d=>{let s=null;try{s=d&&d.st?d:JSON.parse(localStorage.getItem('sarT1')||'null')}catch(e){}
  if(s&&s.st){tab=s.tab||4;load(s.st,s.isSample)}else{tab=4;load(JSON.parse(JSON.stringify(SAMPLE)),true)}}
@@ -316,6 +399,5 @@ const h=window.claude?.hot;h?.snapshot?.(()=>({st,tab,isSample}));h?.ready?h.rea
 }
 }
 </script>
-
-
-</body></html>
+</body>
+</html>
