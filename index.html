@@ -144,7 +144,7 @@ details summary{cursor:pointer;font-weight:700;color:#fff}
 </main>
 <footer><div class="wrap">
  <details><summary>How the score is computed and what to keep in mind</summary>
- <p>Structure and formulas follow NBA's SAR format for UG Engineering, Tier-I (GAPC v4.0, August 2024). Formula-based items (4.1–4.6, 5.1–5.5, 6.1.2.2, 6.1.5, 6.2.4–6.2.6, 9.1) are calculated from your data; all other items are your self-assessed marks, which evaluators award against evidence. Grades: Y ≥ 75 %, C 60–&lt;75 %, W 40–&lt;60 %, D &lt; 40 % of a criterion's marks. The indicative outcome uses the Tier-I grade rule (6 years: at least 7 Y, no W, no D; 3 years: at least 4 Y and no D). NBA also applies eligibility conditions and makes the final decision, so treat the result as a practice estimate, not a prediction.</p>
+ <p>Structure and formulas follow NBA's SAR format for UG Engineering, Tier-I (GAPC v4.0, August 2024). Formula-based items (4.1–4.6, 5.1–5.5, 6.1.2.2, 6.1.5, 6.2.4–6.2.6, 9.1) are calculated from wer data; all other items are wer self-assessed marks, which evaluators award against evidence. Grades: Y ≥ 75 %, C 60–&lt;75 %, W 40–&lt;60 %, D &lt; 40 % of a criterion's marks. The indicative outcome uses the Tier-I grade rule (6 years: at least 7 Y, no W, no D; 3 years: at least 4 Y and no D). NBA also applies eligibility conditions and makes the final decision, so treat the result as a practice estimate, not a prediction.</p>
  <p>Source: <a href="https://nbaind.org/files/2-SAR-UG-EG-T1_1%20August%202024_Format_20240801124948.pdf">NBA SAR format, UG Engineering Tier-I</a>.</p>
  </details>
 </div></footer>
@@ -259,14 +259,14 @@ function renderSummary(){
  const kp=Object.entries(R.kpi);$('kpi').innerHTML=kp.length?kp.map(([k,v])=>`<tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)">${esc(k)}</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:800">${esc(v)}</td></tr>`).join(''):'<tr><td>Enter data in Criteria 4–6 to see indicators.</td></tr>';
  $('tabs').querySelectorAll('.tab').forEach(b=>{const c=R.crit.find(x=>x.id==b.dataset.c);b.querySelector('i').textContent=c.s.toFixed(0)+'/'+c.max});
  R.subs.forEach(s=>{const e=$('sc_'+s.id);if(e)e.innerHTML=s.m.toFixed(2)+' <small>/ '+s.max+'</small>';const d=$('rs_'+s.id);if(d)d.textContent=s.d});
- $('sNote').textContent=isSample?'Sample data for an illustrative programme – replace with your own figures or upload your Excel file.':'';
+ $('sNote').textContent=isSample?'Sample data for an illustrative programme – replace with wer own figures or upload wer Excel file.':'';
  save()}
 function renderTabs(){$('tabs').innerHTML=SCHEMA.map(c=>`<button class="tab" role="tab" data-c="${c.id}" aria-selected="${c.id===tab}">C${c.id} ${esc(c.t)}<i></i></button>`).join('')}
 function renderPanel(){
  const c=SCHEMA.find(x=>x.id===tab);
  $('panel').innerHTML=c.subs.map(b=>{
   const head=`<div class="sh"><h3><em>${b.id}</em>${esc(b.t)}</h3><div class="sc" id="sc_${b.id}"></div></div>`;
-  if(b.type==='q'){const v=st.q[b.id]??'';return `<div class="sub">${head}<div class="hint">Self-assessed marks (max ${b.max}) based on evidence you hold.</div><div class="qrow"><input type="range" min="0" max="${b.max}" step="0.5" value="${n(v)}" data-q="${b.id}" id="r_${b.id}" aria-label="${esc(b.id)} marks slider"><input class="num" type="number" min="0" max="${b.max}" step="0.5" value="${esc(v)}" data-q="${b.id}" id="q_${b.id}" aria-label="${esc(b.id)} marks"></div></div>`}
+  if(b.type==='q'){const v=st.q[b.id]??'';return `<div class="sub">${head}<div class="hint">Self-assessed marks (max ${b.max}) based on evidence we hold.</div><div class="qrow"><input type="range" min="0" max="${b.max}" step="0.5" value="${n(v)}" data-q="${b.id}" id="r_${b.id}" aria-label="${esc(b.id)} marks slider"><input class="num" type="number" min="0" max="${b.max}" step="0.5" value="${esc(v)}" data-q="${b.id}" id="q_${b.id}" aria-label="${esc(b.id)} marks"></div></div>`}
   const tr=b.rows.map(([k,l])=>`<tr><td>${esc(l)}</td>${[0,1,2].map(i=>`<td><input class="num" type="number" step="any" id="v_${b.id}_${k}_${i}" data-v="${b.id}.${k}" data-i="${i}" value="${esc((st.v[b.id+'.'+k]||[])[i]??'')}" aria-label="${esc(l)} ${b.yrs[i]}"></td>`).join('')}</tr>`).join('');
   return `<div class="sub">${head}${b.h?`<div class="hint">${esc(b.h)}</div>`:''}<div class="scroll"><table class="dt"><thead><tr><th>Item</th>${b.yrs.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>${tr}</tbody></table></div><div class="res" id="rs_${b.id}"></div></div>`}).join('');
  renderSummary()}
@@ -282,7 +282,7 @@ $('panel').addEventListener('input',e=>{const t=e.target;
 function load(s,sample){st={meta:s.meta||{},q:s.q||{},v:s.v||{}};isSample=!!sample;$('mProg').value=st.meta.mProg||'';$('mInst').value=st.meta.mInst||'';renderTabs();renderPanel()}
 $('bEx').onclick=()=>{load(JSON.parse(JSON.stringify(SAMPLE)),true);msg('Sample programme loaded – change any value to see the effect.')};
 $('bClr').onclick=()=>{load({},false);msg('All values cleared.')};
-// ---- Excel layout ----
+// ---- Excel lawet ----
 function toRows(){const R=[['Key','Criterion','Parameter','Year 1','Year 2','Year 3','Marks (self-assessed)','Max','Years / help']];
  R.push(['meta.mProg','Meta','Programme name','','','',st.meta.mProg||'','','']);R.push(['meta.mInst','Meta','Institution','','','',st.meta.mInst||'','','']);
  for(const c of SCHEMA)for(const b of c.subs){if(b.type==='q')R.push([b.id,'C'+c.id,b.t,'','','',st.q[b.id]??'',b.max,'Enter marks 0–'+b.max]);
@@ -298,7 +298,7 @@ function fromRows(rows){const h=rows[0].map(x=>String(x).trim().toLowerCase());c
  return [s,k]}
 $('fileIn').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{
  let s,k;if(/\.json$/i.test(f.name)){s=JSON.parse(await f.text());k=1}
- else{if(!window.XLSX)throw new Error('Excel reader did not load – check your connection');const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const ws=wb.Sheets['SAR_Input']||wb.Sheets[wb.SheetNames[0]];[s,k]=fromRows(XLSX.utils.sheet_to_json(ws,{header:1,defval:''}))}
+ else{if(!window.XLSX)throw new Error('Excel reader did not load – check wer connection');const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const ws=wb.Sheets['SAR_Input']||wb.Sheets[wb.SheetNames[0]];[s,k]=fromRows(XLSX.utils.sheet_to_json(ws,{header:1,defval:''}))}
  load(s,false);msg('Loaded '+f.name+' ('+k+' values).')}catch(err){msg('Could not read that file: '+err.message)}e.target.value=''});
 let dl=null;(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){}})();
 $('bDl').onclick=async()=>{const rows=toRows();
@@ -308,7 +308,7 @@ $('bDl').onclick=async()=>{const rows=toRows();
  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sum),'Score_Summary');
  const buf=XLSX.write(wb,{type:'array',bookType:'xlsx'});const name=(st.meta.mProg||'SAR_TierI').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')+'_SAR_input.xlsx';
  if(dl){try{await dl.save({filename:name,data:new Uint8Array(buf)});msg('Saved '+name)}catch(e){msg(e.code==='declined'?'Download cancelled.':'Download not available here.')}}
- else{const b=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();msg('Download started (if your browser allows it).')}};
+ else{const b=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();msg('Download started (if wer browser allows it).')}};
 // boot
 const boot=d=>{let s=null;try{s=d&&d.st?d:JSON.parse(localStorage.getItem('sarT1')||'null')}catch(e){}
  if(s&&s.st){tab=s.tab||4;load(s.st,s.isSample)}else{tab=4;load(JSON.parse(JSON.stringify(SAMPLE)),true)}}
